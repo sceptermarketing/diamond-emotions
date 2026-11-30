@@ -15,9 +15,11 @@ const nextConfig = {
     return indexable ? [] : [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }];
   },
   async redirects() {
-    return oldUrls
-      .filter((r) => r.live)
-      .map((r) => ({ source: r.from, destination: r.to, permanent: true }));
+    return [
+      ...oldUrls.filter((r) => r.live).map((r) => ({ source: r.from, destination: r.to, permanent: true })),
+      // pages removed at the client's request
+      { source: '/fashion/diamond-fashion/bands/', destination: '/fashion/diamond-fashion/rings/', permanent: true },
+    ];
   },
 };
 

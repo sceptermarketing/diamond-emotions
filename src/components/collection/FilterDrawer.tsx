@@ -72,7 +72,6 @@ export default function FilterDrawer({
 }: Props) {
   const types = useMemo(() => options(products, "types", applied.types), [products, applied.types]);
   const metals = useMemo(() => options(products, "metals", applied.metals), [products, applied.metals]);
-  const colors = useMemo(() => options(products, "colors", applied.colors), [products, applied.colors]);
   const stones = useMemo(() => options(products, "stones", applied.stones), [products, applied.stones]);
   const shapes = useMemo(() => options(products, "shapes", applied.shapes), [products, applied.shapes]);
   const settings = useMemo(() => options(products, "settings", applied.settings), [products, applied.settings]);
@@ -369,7 +368,8 @@ export default function FilterDrawer({
           </div>
           )}
 
-          {metals.length > 1 && (
+          {/* metal is only a real choice in Fashion (gold vs silver vs alloy); fine pieces come in every metal */}
+          {applied.department === "Fashion" && metals.length > 1 && (
             <div className={s.section}>
               {head("metal", "Metal")}
               <div id="filter-metal" className={s.settings} hidden={!isOpen("metal")}>
@@ -384,20 +384,6 @@ export default function FilterDrawer({
             </div>
           )}
 
-          {colors.length > 1 && (
-            <div className={s.section}>
-              {head("color", "Metal Color")}
-              <div id="filter-color" className={s.settings} hidden={!isOpen("color")}>
-                {colors.map(([c, n]) => (
-                  <div key={c}>
-                    {check(c, n, draft.colors.includes(c), () =>
-                      setDraft((d) => ({ ...d, colors: toggle(d.colors, c) })),
-                    true)}
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
 
         <div className={s.actions}>

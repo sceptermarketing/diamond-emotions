@@ -86,11 +86,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 04 · Our Company */}
+      {/* 04 · Contact Us */}
       <section className={s.company}>
         <div className={s.companyHead}>
           <p className={s.eyebrow}>Contact Diamond Emotions</p>
-          <h2 className={s.companyTitle}>Our Company</h2>
+          <h2 className={s.companyTitle}>Contact Us</h2>
         </div>
         <div className={s.companyGrid}>
           <div className={s.formCard}>
@@ -111,7 +111,8 @@ export default function AboutPage() {
             />
           </div>
           <aside className={s.visit}>
-            <h3 className={s.visitTitle}>Come See Us!</h3>
+            <h3 className={s.visitTitle}>Let’s Connect!</h3>
+            <p className={s.visitNote}>Visit us by appointment.</p>
             <p className={s.address}>
               {ADDRESS[0]}
               <br />

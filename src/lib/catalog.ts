@@ -12,8 +12,15 @@ import type { CategoryTile, Collection, Crumb, Product, TilesByDepartment } from
 type RawProduct = Omit<(typeof rawProducts)[number], 'attributes'> & { attributes: Record<string, string[] | undefined> };
 type RawCategory = (typeof rawCategories)[number];
 
-const products = rawProducts as RawProduct[];
-const categories = rawCategories as RawCategory[];
+// client corrections to the old site's categories: the two Diamond Fashion "bands" are rings
+const RECLASSIFY: Record<string, string> = { bands: 'diamond-fashion-rings' };
+const products = (rawProducts as RawProduct[]).map((p) => ({
+  ...p,
+  categories: [...new Set(p.categories.map((c) => RECLASSIFY[c] ?? c))],
+}));
+// category names shown on the new site where the client asked for a different one
+const RENAME: Record<string, string> = { invisible: 'Invisible Set', 'invisible-wedding-bands': 'Invisible Set' };
+const categories = (rawCategories as RawCategory[]).map((c) => (RENAME[c.slug] ? { ...c, name: RENAME[c.slug] } : c));
 const catBySlug = new Map(categories.map((c) => [c.slug, c]));
 
 const HOME: Crumb = { label: 'Home', href: '/' };
@@ -35,6 +42,23 @@ function cardName(p: RawProduct, noun: string) {
   return noun || p.style;
 }
 
+// Metal filter (Fashion only): gold pieces are made in any gold, platinum or palladium, so they are one
+// choice; silver and alloy pieces are different products
+function metalGroups(types: string[] = []) {
+  const groups = types.map((m) =>
+    /silver/i.test(m) ? 'Sterling Silver' : /alloy/i.test(m) ? 'Alloy w/Rhodium Finish' : 'Gold & Platinum',
+  );
+  return [...new Set(groups)];
+}
+
+// Fine jewelry: everything except the sterling silver, alloy and crystal fashion lines
+const NOT_FINE = /silver|alloy|gerri-g|swarovski|twistals|^fashion$/;
+function isFine(p: RawProduct) {
+  return !(p.attributes.metalType ?? []).some((m) => /silver|alloy/i.test(m)) && !p.categories.some((c) => NOT_FINE.test(c));
+}
+export const METAL_AVAILABILITY = 'Available in 14K/18K gold (yellow, white, rose), platinum and palladium.';
+const FINE_HIDDEN_SPECS = new Set(['metalType', 'metalKarat', 'metalColor']);
+
 function toProduct(p: RawProduct, noun: string, types: string[] = []): Product {
   const a = p.attributes;
   const photo = photosOf(p)[0];
@@ -51,7 +75,7 @@ function toProduct(p: RawProduct, noun: string, types: string[] = []): Product {
     shapes: (a.stoneShape ?? []).filter((s) => s !== 'No Diamonds'),
     settings: a.setting ?? [],
     types,
-    metals: a.metalType ?? [],
+    metals: metalGroups(a.metalType),
     colors: a.metalColor ?? [],
   };
 }
@@ -303,7 +327,9 @@ export const getFashionType = (line: string, type: string) => FASHION_TYPES.find
 // URL of a bridal style page by its name ("Split" → /bridal/split-shank/), if one exists
 export function collectionHref(name: string) {
   const key = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  const c = BRIDAL.collections.find((x) => x.slug === key || x.slug.startsWith(`${key}-`));
+  const c = BRIDAL.collections.find(
+    (x) => x.slug === key || x.slug.startsWith(`${key}-`) || x.crumbs.at(-1)?.label.toLowerCase() === name.toLowerCase(),
+  );
   return c?.href ?? null;
 }
 
@@ -330,6 +356,23 @@ export const NEW_ARRIVALS: Collection = {
     const p = byStyle.get(s);
     return p ? [toProduct(p, '')] : [];
   }),
+};
+
+// newest engagement rings: WordPress product IDs rise as products are added, so the highest IDs are the latest styles
+const BRIDAL_CATS = new Set(['engagement-rings', 'bridal', ...childrenOf('engagement-rings').map((c) => c.slug)]);
+export const NEW_BRIDAL: Collection = {
+  slug: 'new-arrivals',
+  department: 'Bridal',
+  href: '/bridal/new-arrivals/',
+  crumbs: [HOME, { label: 'Bridal', href: '/bridal/' }, { label: 'New Arrivals' }],
+  title: 'New Engagement Rings',
+  intro: `The newest engagement ring styles from Diamond Emotions, latest first. ${PRICING}`,
+  heroImage: BRIDAL.main.heroImage,
+  products: products
+    .filter((p) => p.categories.some((c) => BRIDAL_CATS.has(c)) && photosOf(p).length)
+    .sort((a, b) => b.id - a.id)
+    .slice(0, 24)
+    .map((p) => toProduct(p, 'Diamond Engagement Ring')),
 };
 
 // home page "New Arrivals" carousel: the old home page's latest bridal styles
@@ -378,8 +421,10 @@ export function getProduct(slug: string) {
     MAINS.find((c) => c.products.some((p) => p.slug === slug)) ??
     null;
   const card = collection?.products.find((p) => p.slug === slug) ?? toProduct(raw, '');
+  const fine = isFine(raw);
+  // fine pieces are made in any metal, so the single metal they were listed in is not shown
   const specs = Object.entries(SPEC_LABELS)
-    .filter(([key]) => raw.attributes[key]?.length)
+    .filter(([key]) => raw.attributes[key]?.length && !(fine && FINE_HIDDEN_SPECS.has(key)))
     .map(([key, label]) => ({ label, value: raw.attributes[key]!.join(', ') }));
   const related = (collection?.products ?? []).filter((p) => p.slug !== slug && p.image).slice(0, 4);
   return {
@@ -387,6 +432,7 @@ export function getProduct(slug: string) {
     description: raw.description,
     photos: photosOf(raw),
     specs,
+    availability: fine ? METAL_AVAILABILITY : null,
     collection,
     related,
   };
@@ -398,6 +444,7 @@ export const CATALOG_URLS = [
   ...ALL_COLLECTIONS.map((c) => c.href),
   FASHION.collections.find((c) => c.slug === 'earrings')!.href,
   NEW_ARRIVALS.href,
+  NEW_BRIDAL.href,
   ...FASHION.types!.map((t) => t.href),
   ...products.map((p) => `/product/${p.slug}/`),
 ];

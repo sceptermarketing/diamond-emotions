@@ -9,6 +9,7 @@ import s from './ProductGrid.module.css';
 
 const PAGE = 16; // 4 rows of 4, as in the design
 const SORTS = [
+  { id: 'newest', label: 'Newest first' }, // only on lists given newest-first (New Engagement Rings)
   { id: 'style-asc', label: 'Style number: low to high' },
   { id: 'style-desc', label: 'Style number: high to low' },
 ] as const;
@@ -25,19 +26,19 @@ const FILTER_KEYS = [
   ['colors', 'color', 'Metal Color'],
 ] as const;
 
-function toQuery(f: Filters, sort: SortId) {
+function toQuery(f: Filters, sort: SortId, base: SortId = 'style-asc') {
   const q = new URLSearchParams();
   for (const [key, param] of FILTER_KEYS) for (const v of f[key]) q.append(param, v);
-  if (sort !== 'style-asc') q.set('sort', sort);
+  if (sort !== base) q.set('sort', sort);
   const str = q.toString();
   return str ? `?${str}` : '';
 }
 
-function fromQuery(search: string) {
+function fromQuery(search: string, base: SortId) {
   const q = new URLSearchParams(search);
   const filters = { ...NO_FILTERS };
   for (const [key, param] of FILTER_KEYS) filters[key] = [...new Set(q.getAll(param))].slice(0, 30);
-  const sort = SORTS.find((o) => o.id === q.get('sort'))?.id ?? 'style-asc';
+  const sort = SORTS.find((o) => o.id === q.get('sort'))?.id ?? base;
   return { filters, sort };
 }
 
@@ -49,14 +50,17 @@ type Props = {
   subTiles?: CategoryTile[];
   sub?: string;
   typeLabel?: string;
+  newest?: boolean; // products arrive newest first: offer and default to that order
 };
 
-export default function ProductGrid({ products, tilesByDept, department, category, subTiles, sub = '', typeLabel }: Props) {
+export default function ProductGrid({ products, tilesByDept, department, category, subTiles, sub = '', typeLabel, newest = false }: Props) {
+  const base: SortId = newest ? 'newest' : 'style-asc';
+  const sorts = newest ? SORTS : SORTS.filter((o) => o.id !== 'newest');
   const router = useRouter();
   const [shown, setShown] = useState(PAGE);
   const here = { department, category, sub };
   const [filters, setFilters] = useState<Applied>({ ...NO_FILTERS, ...here });
-  const [sort, setSort] = useState<SortId>('style-asc');
+  const [sort, setSort] = useState<SortId>(base);
   const [menu, setMenu] = useState<'sort' | null>(null);
   const [drawer, setDrawer] = useState(false);
   const [ready, setReady] = useState(false); // filters read from the URL
@@ -65,7 +69,10 @@ export default function ProductGrid({ products, tilesByDept, department, categor
 
   // pick up filters carried in the URL (from the drawer on another page, a refresh or Back)
   useEffect(() => {
-    const fromUrl = fromQuery(window.location.search);
+    const fromUrl = fromQuery(window.location.search, base);
+    // old links may still carry metal filters this page no longer offers
+    fromUrl.filters.colors = [];
+    if (department !== 'Fashion') fromUrl.filters.metals = [];
     setFilters((f) => ({ ...f, ...fromUrl.filters }));
     setSort(fromUrl.sort);
     setReady(true);
@@ -75,7 +82,7 @@ export default function ProductGrid({ products, tilesByDept, department, categor
   useEffect(() => {
     if (!ready) return;
     const { pathname, hash } = window.location;
-    window.history.replaceState(window.history.state, '', `${pathname}${toQuery(filters, sort)}${hash}`);
+    window.history.replaceState(window.history.state, '', `${pathname}${toQuery(filters, sort, base)}${hash}`);
   }, [ready, filters, sort]);
 
   const pills = FILTER_KEYS.flatMap(([key, , label]) =>
@@ -124,6 +131,7 @@ export default function ProductGrid({ products, tilesByDept, department, categor
         (!shapes.length || p.shapes.some((x) => shapes.includes(x))) &&
         (!settings.length || p.settings.some((x) => settings.includes(x))),
     );
+    if (sort === 'newest') return filtered;
     const sorted = [...filtered].sort((a, b) => a.style.localeCompare(b.style, undefined, { numeric: true }));
     return sort === 'style-desc' ? sorted.reverse() : sorted;
   }, [products, filters, sort]);
@@ -181,7 +189,7 @@ export default function ProductGrid({ products, tilesByDept, department, categor
             </button>
             {menu === 'sort' && (
               <ul className={s.pop} role="listbox" aria-label="Sort styles">
-                {SORTS.map((o) => (
+                {sorts.map((o) => (
                   <li key={o.id}>
                     <button
                       type="button"

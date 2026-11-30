@@ -90,12 +90,40 @@
   height: 58.37%;
 }
 
+/* ivory version: dark text and buttons, the photo fades in from the right */
+.lightTone {
+  background: #f8f7f4;
+}
+.lightTone .shade {
+  background: linear-gradient(90deg, #f8f7f4 38%, rgba(248, 247, 244, 0.15) 78%);
+}
+.lightTone .inner {
+  color: var(--ink);
+}
+.lightTone .sub {
+  color: #4c4e48;
+}
+.dark {
+  background: var(--forest);
+  color: var(--white);
+}
+.lightTone .outline {
+  border-color: var(--forest);
+  color: var(--forest);
+}
+.lightTone .phone {
+  filter: brightness(0);
+}
+
 @media (max-width: 1200px) {
   .title {
     font-size: 40px;
   }
   .shade {
     background: linear-gradient(90deg, #202824 40%, rgba(32, 40, 36, 0.55) 100%);
+  }
+  .lightTone .shade {
+    background: linear-gradient(90deg, #f8f7f4 45%, rgba(248, 247, 244, 0.6) 100%);
   }
 }
 

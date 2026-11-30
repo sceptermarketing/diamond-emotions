@@ -175,7 +175,7 @@
  },
  {
   "from": "/product-category/bands/",
-  "to": "/fashion/diamond-fashion/bands/",
+  "to": "/fashion/diamond-fashion/rings/",
   "live": true,
   "kind": "category"
  },

@@ -42,54 +42,36 @@ const STEPS = [
 export default function CustomProcessPage() {
   return (
     <PageShell cta={false}>
-      {/* 01 · Hero: copy (720) + design bench photo (720) */}
-      <section className={s.hero}>
-        <div className={s.heroCopy}>
+      {/* 01 · How it Works: the design bench photo + the three steps */}
+      <section id="how-it-works" className={s.how} aria-labelledby="how-title">
+        <img
+          src="/images/sketch.jpg"
+          alt="Engagement ring designs being sketched in pencil at a jeweler's bench"
+          width={1152}
+          height={928}
+          fetchPriority="high"
+          className={s.howImage}
+        />
+        <div className={s.howIndex}>
           <Crumbs
             items={[{ label: 'Home', href: '/' }, { label: 'Custom', href: LINKS.custom }, { label: 'Custom Design Process' }]}
             className={s.crumbs}
           />
-          <div className={s.heroText}>
-            <p className={s.eyebrow}>Custom Design Process</p>
-            <h1 className={s.heroTitle}>What Can You Imagine?</h1>
-            <a href="#how-it-works" className="btn btn-sm btn-dark">
-              See How It Works
-            </a>
-          </div>
-        </div>
-        <div className={s.heroPhoto}>
-          <img src="/images/sketch.jpg" alt="Ring designs sketched at a jeweler's bench" fetchPriority="high" />
-        </div>
-      </section>
-
-      {/* 02 · How it Works: the old site's collage + links to the three steps */}
-      <section id="how-it-works" className={s.how} aria-labelledby="how-title">
-        <img
-          src="/content/2018/04/Custom-Design-Process.webp"
-          alt="Are you creative? We are. Diamond Emotions custom design: drawings, CAD and the finished ring ER9396"
-          width={1000}
-          height={550}
-          loading="lazy"
-          className={s.howImage}
-        />
-        <div className={s.howIndex}>
-          <h2 id="how-title" className={s.howTitle}>
+          <p className={s.eyebrow}>Custom Design Process</p>
+          <h1 id="how-title" className={s.howTitle}>
             How it Works
-          </h2>
+          </h1>
           <ol className={s.stepLinks}>
             {STEPS.map((st, i) => (
               <li key={st.id}>
-                <a href={`#step-${st.id}`}>
-                  Step {i + 1}: {st.title}
-                  <img src="/images/icons/arrow-step.svg" alt="" width={20} height={20} />
-                </a>
+                Step {i + 1}: {st.title}
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* 03 · Drawing, CAD and masterpiece */}
+      {/* 02 · Drawing, CAD and masterpiece */}
       <section className={s.stages} aria-label="The three steps">
         <ol className={s.stageList}>
           {STEPS.map((st, i) => (
@@ -106,38 +88,13 @@ export default function CustomProcessPage() {
         </ol>
       </section>
 
-      {/* 04 · Metal options */}
-      <section className={s.metals} aria-labelledby="color-title">
-        <div className={s.metalsCopy}>
-          <h2 id="color-title" className={s.metalsTitle}>
-            Which Colors Do You Want?
-          </h2>
-          <p className={s.body}>
-            Ambitious? Why not create your own special identity by choosing a different color metal! Whether it’s white, rose,
-            yellow or two-tone, we will help create your masterpiece however you imagine it.
-          </p>
-          <Link href={LINKS.bridal} className="btn btn-sm btn-dark">
-            Find Your Ring
-          </Link>
-        </div>
-        <div className={s.metalsImage}>
-          <img
-            src="/images/custom/ring-colors.webp"
-            alt="Engagement ring ER9418 in white, rose and yellow gold"
-            width={1400}
-            height={867}
-            loading="lazy"
-          />
-        </div>
-      </section>
-
-      {/* 05 · View Our Designs */}
+      {/* 03 · View Our Designs */}
       <section className={s.band} aria-labelledby="designs-title">
         <img src="/images/cta-ring.jpg" alt="" className={s.bandBg} loading="lazy" />
         <div className={s.bandShade} aria-hidden />
         <div className={s.bandInner}>
           <h2 id="designs-title" className={s.bandTitle}>
-            Check out our new custom design pieces!
+            Check out recent custom designs!
           </h2>
           <p className={`${s.eyebrow} ${s.eyebrowLight}`}>Find your creativity.</p>
           <Link href={LINKS.custom} className="btn btn-sm btn-light">
@@ -146,8 +103,8 @@ export default function CustomProcessPage() {
         </div>
       </section>
 
-      {/* 06 · Custom inquiry */}
-      <section className={s.inquiry} aria-labelledby="ask-title">
+      {/* 04 · Custom inquiry (the Custom Order Form links here) */}
+      <section id="inquiry" className={s.inquiry} aria-labelledby="ask-title">
         <div className={s.inquiryHead}>
           <p className={s.eyebrow}>Custom Design Process</p>
           <h2 id="ask-title" className={s.inquiryTitle}>

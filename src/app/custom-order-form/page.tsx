@@ -27,7 +27,7 @@ export default function CustomOrderPage() {
       <PageIntro
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Custom', href: LINKS.custom }, { label: 'Custom Order Form' }]}
         title="Custom Order Form"
-        text="Please submit your order for custom jewelry through this form and someone from our staff will follow up within 24 business hours to confirm the details with you."
+        text="Retailers, please submit your order for custom jewelry through this form and someone from our staff will follow up within 24 business hours to confirm the details with you."
         image="/images/sketch.jpg"
       >
         <a href="#order" className="btn btn-sm btn-dark">
@@ -36,6 +36,15 @@ export default function CustomOrderPage() {
         <a href={PHONE_HREF} className="btn btn-sm btn-outline">
           Call {PHONE}
         </a>
+        <div className={l.notRetailer}>
+          <p>Not a retailer?</p>
+          <Link href={LINKS.findJeweler} className="btn btn-sm btn-outline">
+            Find a Jeweler
+          </Link>
+          <Link href={`${LINKS.customProcess}#inquiry`} className="btn btn-sm btn-outline">
+            Send an Inquiry
+          </Link>
+        </div>
       </PageIntro>
 
       <section className={l.section} id="order">

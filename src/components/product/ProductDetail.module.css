@@ -231,6 +231,15 @@
   font-size: 28px;
   line-height: 1.1;
 }
+.availability {
+  margin: 0;
+  padding: 14px 16px;
+  border-left: 3px solid var(--forest);
+  background: #f8f7f4;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
 .specs dl {
   margin: 0;
   border-top: 1px solid #e5e7eb;

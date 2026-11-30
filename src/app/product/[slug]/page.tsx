@@ -83,6 +83,8 @@ export default async function ProductPage({ params }: Params) {
               </div>
             )}
 
+            {p.availability && <p className={s.availability}>{p.availability}</p>}
+
             {p.specs.length > 0 && (
               <div className={s.specs}>
                 <h2 className={s.specsTitle}>Specifications</h2>

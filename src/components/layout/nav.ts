@@ -63,7 +63,7 @@ export const NAV: NavItem[] = [
           { label: 'Bypass', href: '/bridal/bypass/' },
           { label: 'Carved', href: '/bridal/carved/' },
           { label: 'Fancy', href: '/bridal/fancy/' },
-          { label: 'Invisible', href: '/bridal/invisible/' },
+          { label: 'Invisible Set', href: '/bridal/invisible/' },
           { label: 'Split Shank', href: '/bridal/split-shank/' },
           { label: 'Twist', href: '/bridal/twist/' },
           { label: 'Vintage', href: '/bridal/vintage/' },
@@ -73,7 +73,7 @@ export const NAV: NavItem[] = [
         title: 'Make It Personal',
         width: 240,
         links: [
-          { label: 'New Arrivals', href: LINKS.newArrivals },
+          { label: 'New Arrivals', href: '/bridal/new-arrivals/' },
           { label: 'Custom Design Process', href: LINKS.customProcess },
           { label: 'Wedding Bands', href: LINKS.weddingBands },
           { label: 'Find a Jeweler', href: LINKS.findJeweler },
@@ -126,10 +126,8 @@ export const NAV: NavItem[] = [
           { label: 'Carved', href: '/wedding-bands/carved/' },
           { label: 'Fancy', href: '/wedding-bands/fancy/' },
           { label: 'Halo', href: '/wedding-bands/halo/' },
-          { label: 'Invisible', href: '/wedding-bands/invisible/' },
+          { label: 'Invisible Set', href: '/wedding-bands/invisible/' },
           { label: 'Vintage', href: '/wedding-bands/vintage/' },
-          // the old site has no three-stone bands; three-stone rings live under Bridal
-          { label: 'Three-Stone', href: '/bridal/3-stone/' },
         ],
       },
     ],
@@ -156,7 +154,6 @@ export const NAV: NavItem[] = [
         links: [
           { label: 'All Diamond Fashion', href: '/fashion/diamond-fashion/' },
           { label: 'Rings', href: '/fashion/diamond-fashion/rings/' },
-          { label: 'Bands', href: '/fashion/diamond-fashion/bands/' },
           { label: 'Bracelets', href: '/fashion/diamond-fashion/bracelets/' },
           { label: 'Earrings', href: '/fashion/diamond-fashion/earrings/' },
           { label: 'Pendants', href: '/fashion/diamond-fashion/pendants/' },
@@ -168,8 +165,6 @@ export const NAV: NavItem[] = [
         links: [
           { label: 'All Color Fashion', href: '/fashion/color-fashion/' },
           { label: 'Rings', href: '/fashion/color-fashion/rings/' },
-          // no color bands on the old site; color rings are the closest match
-          { label: 'Bands', href: '/fashion/color-fashion/rings/' },
           { label: 'Earrings', href: '/fashion/color-fashion/earrings/' },
           { label: 'Pendants', href: '/fashion/color-fashion/pendants/' },
         ],
@@ -182,20 +177,19 @@ export const NAV: NavItem[] = [
           { label: 'Bracelets', href: '/fashion/sterling-silver/bracelets/' },
           { label: 'Earrings', href: '/fashion/sterling-silver/earrings/' },
           { label: 'Pendants', href: '/fashion/sterling-silver/pendants/' },
-          // no sterling silver rings on the old site; the line page shows everything it has
-          { label: 'Rings', href: '/fashion/sterling-silver/' },
           { label: 'Necklaces', href: '/fashion/sterling-silver/necklaces/' },
+          { label: 'Sets', href: '/fashion/sterling-silver/sets/' },
         ],
       },
       {
         title: 'More Collections',
         width: 410,
         links: [
+          { label: 'New Arrivals', href: LINKS.newArrivals },
           { label: 'Gerri G Collection', href: '/fashion/gerri-g-collection/' },
           { label: 'Swarovski Crystal Collection', href: '/fashion/swarovski-crystal/' },
           { label: 'Twistals', href: '/fashion/twistals/' },
           { label: 'Fashion Collection', href: '/fashion/fashion-jewelry/' },
-          { label: 'New Arrivals', href: LINKS.newArrivals },
         ],
       },
     ],

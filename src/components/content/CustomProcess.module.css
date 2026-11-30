@@ -1,8 +1,6 @@
 /* Custom Design Process, Figma 916:461 (1440 wide, 80px page edge) */
-.hero,
 .how,
 .stages,
-.metals,
 .band,
 .inquiry {
   font-family: var(--font-inter);
@@ -24,24 +22,12 @@
   line-height: 1.65;
 }
 
-/* 01 · Hero: ivory copy half + photo half */
-.hero {
-  display: flex;
-  min-height: 510px;
-  background: #f8f7f4;
-}
-.heroCopy {
-  display: flex;
-  flex-direction: column;
-  gap: 79px;
-  flex-shrink: 0;
-  width: calc(var(--g) + var(--col) * 0.5);
-  padding: 33px 80px 70px var(--edge);
-}
+/* 01 · How it Works: bench photo (620) | 122 gap | index (490) — the page's top section */
 .crumbs {
   display: flex;
   flex-wrap: wrap;
   gap: 0 8px;
+  margin-bottom: 14px;
   color: #4c4e48;
   font-size: 13px;
   line-height: 1.5;
@@ -53,50 +39,24 @@
   color: var(--forest);
   text-decoration: underline;
 }
-.heroText {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 22px;
-  max-width: 464px;
-}
-.heroTitle {
-  color: #1a1c1a;
-  font-size: 69px;
-  line-height: 1;
-}
-.heroPhoto {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  overflow: hidden;
-}
-.heroPhoto img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* 02 · How it Works: collage (620) | 122 gap | index (490) */
 .how {
   display: grid;
   grid-template-columns: minmax(0, 620fr) minmax(0, 490fr);
   column-gap: 122px;
   align-items: center;
-  padding: 72px var(--edge);
+  padding: 56px var(--edge) 72px;
   background: var(--white);
   scroll-margin-top: 90px;
 }
 .howImage {
   width: 100%;
   height: auto;
+  border-radius: 8px;
 }
 .howIndex {
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 18px;
 }
 .howTitle {
   color: #1a1c1a;
@@ -112,25 +72,16 @@
   padding: 0;
   list-style: none;
 }
-.stepLinks a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+.stepLinks {
+  margin-top: 8px;
+}
+.stepLinks li {
   padding-bottom: 14px;
   border-bottom: 1px solid #dad7cc;
   color: #202824;
   font-size: 15px;
   line-height: 1.5;
-  text-decoration: none;
   text-transform: uppercase;
-}
-.stepLinks a img {
-  flex-shrink: 0;
-  transition: transform 0.2s ease;
-}
-.stepLinks a:hover img {
-  transform: translateX(4px);
 }
 
 /* 03 · The three stages: 408 | 28 | 408 | 28 | 408 */
@@ -179,45 +130,7 @@
   line-height: 1.61;
 }
 
-/* 04 · Metal options: copy | 90 gap | ring photo (414 high) */
-.metals {
-  display: flex;
-  align-items: center;
-  gap: 90px;
-  padding: 65px var(--edge);
-  background: var(--white);
-}
-.metalsCopy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 22px;
-  flex-shrink: 0;
-}
-.metalsTitle {
-  color: #1a1c1a;
-  font-size: 53px;
-  line-height: 1.03;
-  white-space: nowrap; /* one line in the design */
-}
-.metalsCopy .body {
-  max-width: 460px;
-}
-.metalsImage {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  height: 414px;
-}
-.metalsImage img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-/* 05 · View Our Designs band */
+/* 03 · View Our Designs band */
 .band {
   position: relative;
   min-height: 336px;
@@ -253,8 +166,9 @@
   line-height: 1.05;
 }
 
-/* 06 · Inquiry: heading, then form (772) | 58 | call card (450) */
+/* 04 · Inquiry: heading, then form (772) | 58 | call card (450) */
 .inquiry {
+  scroll-margin-top: 90px;
   display: flex;
   flex-direction: column;
   gap: 30px;
@@ -304,30 +218,13 @@
 }
 
 @media (max-width: 1200px) {
-  .heroCopy {
-    padding-right: 48px;
-  }
-  .heroTitle {
-    font-size: 56px;
-  }
   .howTitle,
-  .metalsTitle,
   .inquiryTitle,
   .bandTitle {
     font-size: 44px;
   }
   .how {
     column-gap: 56px;
-  }
-  .metals {
-    gap: 48px;
-  }
-  .metalsCopy {
-    flex-shrink: 1;
-    max-width: 420px;
-  }
-  .metalsTitle {
-    white-space: normal;
   }
   .stageTitle {
     font-size: 26px;
@@ -338,19 +235,6 @@
 }
 
 @media (max-width: 880px) {
-  .hero {
-    flex-direction: column;
-  }
-  .heroCopy {
-    width: 100%;
-    gap: 40px;
-    padding: 28px var(--edge) 44px;
-  }
-  .heroPhoto {
-    flex: none;
-    width: 100%;
-    height: 320px;
-  }
   .how {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 36px;
@@ -370,21 +254,6 @@
     max-width: 480px;
     margin: 0 auto;
   }
-  .metals {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 32px;
-    padding-top: 56px;
-    padding-bottom: 56px;
-  }
-  .metalsCopy {
-    max-width: none;
-  }
-  .metalsImage {
-    flex: none;
-    height: auto;
-    aspect-ratio: 1400 / 867;
-  }
   .inquiry {
     padding-top: 56px;
     padding-bottom: 56px;
@@ -396,11 +265,7 @@
 }
 
 @media (max-width: 640px) {
-  .heroTitle {
-    font-size: 44px;
-  }
   .howTitle,
-  .metalsTitle,
   .inquiryTitle,
   .bandTitle {
     font-size: 36px;
@@ -411,9 +276,6 @@
   .body {
     font-size: 16px;
   }
-  .heroPhoto {
-    height: 240px;
-  }
   .formCard {
     padding: 24px 20px;
   }
@@ -422,8 +284,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .stepLinks a img {
-    transition: none;
-  }
-}

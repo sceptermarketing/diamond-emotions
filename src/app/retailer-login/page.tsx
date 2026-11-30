@@ -76,7 +76,7 @@ export default function RetailerLoginPage() {
         </ul>
 
         <p className={s.help}>
-          Need a hand? Our team is available {HOURS[0][0]}, {HOURS[0][1]} ·{' '}
+          Need a hand? Our team is available {HOURS[0][0]}, {HOURS[0][1]} and {HOURS[1][0]}, {HOURS[1][1]} ·{' '}
           <a href={PHONE_HREF}>{PHONE}</a> · <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </p>
       </section>

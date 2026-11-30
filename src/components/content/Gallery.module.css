@@ -3,6 +3,12 @@
   flex-direction: column;
   gap: 24px;
 }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 8px;
+}
 .filters {
   display: flex;
   flex-wrap: wrap;

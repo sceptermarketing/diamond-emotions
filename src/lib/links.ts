@@ -8,7 +8,8 @@ export const ADDRESS = ['2844 East Grand River Ave', 'East Lansing, MI 48823'] a
 export const EMAIL = 'rick@diamondemotions.com';
 export const FAX = '517.913.6288';
 export const HOURS = [
-  ['Monday – Friday', '9:00am – 5:30pm'],
+  ['Monday – Thursday', '9:00am – 5:00pm'],
+  ['Friday', '9:00am – 4:00pm'],
   ['Saturday – Sunday', 'Closed'],
 ] as const;
 

@@ -34,6 +34,8 @@ export function categoryUrl(cat) {
   if (cat.slug === 'wedding-bands') return '/wedding-bands/';
   if (cat.parent === 'wedding-bands') return `/wedding-bands/${styleSlug(cat.slug)}/`;
   if (cat.slug === 'custom' || cat.parent === 'custom') return '/custom/';
+  // the two Diamond Fashion "bands" were reclassified as rings (src/lib/catalog.ts)
+  if (cat.slug === 'bands' && cat.parent === 'diamond-fashion') return '/fashion/diamond-fashion/rings/';
   if (FASHION_LINES[cat.slug]) return `/fashion/${FASHION_LINES[cat.slug]}/`;
   // a line's sub-category (Rings, Pendants…) has its own page under the line
   if (FASHION_LINES[cat.parent]) return `/fashion/${FASHION_LINES[cat.parent]}/${typeSlug(cat.name)}/`;

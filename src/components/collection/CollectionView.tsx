@@ -15,6 +15,7 @@ type Props = {
   tiles?: CategoryTile[];
   // department main pages list their styles above the products
   showTiles?: boolean;
+  newest?: boolean;
 };
 
 export function collectionMetadata(c: Collection): Metadata {
@@ -25,7 +26,7 @@ export function collectionMetadata(c: Collection): Metadata {
   };
 }
 
-export default function CollectionView({ collection: c, tiles = [], showTiles = false }: Props) {
+export default function CollectionView({ collection: c, tiles = [], showTiles = false, newest = false }: Props) {
   return (
     <>
       <Header variant="solid" />
@@ -58,6 +59,7 @@ export default function CollectionView({ collection: c, tiles = [], showTiles = 
           subTiles={c.subTiles}
           sub={c.subSlug ?? ''}
           typeLabel={c.typeLabel}
+          newest={newest}
         />
         <Faq />
         <FinalCta />

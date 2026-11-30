@@ -16,7 +16,7 @@ const ROWS: Style[][] = [
     { name: 'Bypass', img: 'bypass' },
     { name: 'Carved', img: 'carved' },
     { name: 'Fancy', img: 'fancy' },
-    { name: 'Invisible', img: 'invisible' },
+    { name: 'Invisible Set', img: 'invisible' },
   ],
   [
     { name: 'Split', img: 'split' },
