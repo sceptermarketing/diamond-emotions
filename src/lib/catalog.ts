@@ -14,9 +14,30 @@ type RawCategory = (typeof rawCategories)[number];
 
 // client corrections to the old site's categories: the two Diamond Fashion "bands" are rings
 const RECLASSIFY: Record<string, string> = { bands: 'diamond-fashion-rings' };
+// Sterling Silver (and Gerri G) pendants vs necklaces, as the client sorted them (Dec 2026).
+// A listed piece shows on only its own page; its Sets and other tags stay.
+// P2353-SET is not in the catalogue yet; P0176 on the client's list is PO176.
+const SILVER_PENDANTS = 'CP8000 P1403 P2195-SET P2335-SET P2352-SET P2353-SET P3208-SET P05725 P05800 P05801 P6231 P9204 P9922-SET P12423-SET P12438-SET PX102-SET PY337 PZE06-SET PZE09-SET PZE10-SET SP0513-B SP0513-G P9463 P9483 P11404';
+const SILVER_NECKLACES = 'N0106/TT N01454 N02471-TT N2967 N2968 P323 P1400 P1402 P6597 P8329 P8555 P8624 P9374 PO176 PXE116-SET P9903-BLUE';
+const SILVER_TYPE = new Map<string, 'pendant' | 'necklace'>([
+  ...SILVER_PENDANTS.split(' ').map((s) => [s, 'pendant'] as const),
+  ...SILVER_NECKLACES.split(' ').map((s) => [s, 'necklace'] as const),
+]);
+const PENDANT_NECKLACE_CATS = ['silver-pendants', 'necklaces', 'pendants-gerri-g-collection', 'necklaces-gerri-g-collection'];
+
+function sortSilver(style: string, cats: string[]) {
+  const type = SILVER_TYPE.get(style);
+  if (!type) return cats;
+  const out = cats.filter((c) => !PENDANT_NECKLACE_CATS.includes(c));
+  out.push(type === 'pendant' ? 'silver-pendants' : 'necklaces');
+  if (out.includes('gerri-g-collection')) out.push(type === 'pendant' ? 'pendants-gerri-g-collection' : 'necklaces-gerri-g-collection');
+  if (!out.includes('sterling-silver')) out.push('sterling-silver');
+  return out;
+}
+
 const products = (rawProducts as RawProduct[]).map((p) => ({
   ...p,
-  categories: [...new Set(p.categories.map((c) => RECLASSIFY[c] ?? c))],
+  categories: sortSilver(p.style, [...new Set(p.categories.map((c) => RECLASSIFY[c] ?? c))]),
 }));
 // category names shown on the new site where the client asked for a different one
 const RENAME: Record<string, string> = { invisible: 'Invisible Set', 'invisible-wedding-bands': 'Invisible Set' };
