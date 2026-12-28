@@ -91,7 +91,7 @@ export default function StoreMap({ stores, origin, selected, onSelect }: Props) 
         const mk = leaflet.marker([st.lat, st.lng], { icon, title: st.name, alt: st.name });
         mk.bindPopup(
           `<strong>${esc(st.name)}</strong><br>${esc(st.street)}<br>${esc(st.city)}, ${esc(st.state)} ${esc(st.zip)}` +
-            (st.phone ? `<br><a href="tel:${esc(st.phone.replace(/[^\d+]/g, ''))}">${esc(st.phone)}</a>` : '') +
+            (st.phone ? `<br><a href="tel:${esc(st.phone.split(' ext')[0].replace(/[^\d+]/g, ''))}">${esc(st.phone)}</a>` : '') +
             `<br><a href="${esc(directionsUrl(st))}" target="_blank" rel="noopener noreferrer">Get directions ↗</a>`,
         );
         mk.on('click', () => select.current(st.id));

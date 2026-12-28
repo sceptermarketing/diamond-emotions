@@ -11,7 +11,7 @@ import l from '@/components/content/Layout.module.css';
 export const metadata: Metadata = {
   title: 'Find a Diamond Emotions Jeweler Near You',
   description:
-    'Find an authorized Diamond Emotions jeweler near you. Search more than 200 independent jewelers by ZIP code, city or state.',
+    'Find an authorized Diamond Emotions jeweler near you. Search more than 400 independent jewelers by ZIP code, city or state.',
   alternates: { canonical: LINKS.findJeweler },
 };
 

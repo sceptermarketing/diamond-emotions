@@ -39,10 +39,14 @@ type SortId = (typeof SORTS)[number]['id'];
 const PAGE = 30;
 
 const STATE_NAMES: Record<string, string> = {
-  AR: 'Arkansas', CA: 'California', CT: 'Connecticut', FL: 'Florida', IA: 'Iowa', IL: 'Illinois', IN: 'Indiana',
-  KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', MI: 'Michigan', MN: 'Minnesota', MO: 'Missouri', MS: 'Mississippi',
-  NC: 'North Carolina', ND: 'North Dakota', NE: 'Nebraska', NJ: 'New Jersey', OH: 'Ohio', PA: 'Pennsylvania',
-  SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', WA: 'Washington', WI: 'Wisconsin', ON: 'Ontario',
+  AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut',
+  DE: 'Delaware', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa',
+  KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan',
+  MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire',
+  NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio',
+  OK: 'Oklahoma', ON: 'Ontario', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina',
+  SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington',
+  WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming',
 };
 
 // great-circle distance in miles
@@ -308,7 +312,7 @@ export default function StoreLocator({ stores }: { stores: Store[] }) {
                     <ul className={s.contact}>
                       {st.phone && (
                         <li>
-                          <a href={`tel:${st.phone.replace(/[^\d+]/g, '')}`} onClick={(e) => e.stopPropagation()}>
+                          <a href={`tel:${st.phone.split(' ext')[0].replace(/[^\d+]/g, '')}`} onClick={(e) => e.stopPropagation()}>
                             {st.phone}
                           </a>
                         </li>
