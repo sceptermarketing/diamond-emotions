@@ -4,13 +4,12 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Lightbox from './Lightbox';
 import s from './Gallery.module.css';
 
-type Item = { slug: string; title: string; image: string | null; categories: string[] };
+type Item = { slug: string; title: string; image: string | null };
 
 const ROWS = 3; // rows shown at first and added by each "Load More"
 
-/** Custom-work gallery from the old site's portfolio, filterable by piece type */
-export default function Gallery({ items, categories, actions }: { items: Item[]; categories: string[]; actions?: ReactNode }) {
-  const [cat, setCat] = useState('All');
+/** Custom-work gallery from the old site's portfolio */
+export default function Gallery({ items, actions }: { items: Item[]; actions?: ReactNode }) {
   // pieces per row follows the grid's breakpoints (4 / 3 / 2 across)
   const grid = useRef<HTMLUListElement>(null);
   const [cols, setCols] = useState(4);
@@ -27,31 +26,14 @@ export default function Gallery({ items, categories, actions }: { items: Item[];
   const [pages, setPages] = useState(1);
   const shown = PAGE * pages;
   const [zoom, setZoom] = useState<number | null>(null); // index into `photos`
-  const list = useMemo(() => (cat === 'All' ? items : items.filter((i) => i.categories.includes(cat))), [items, cat]);
-  // the lightbox steps through every piece with a photo in the current filter
-  const photos = useMemo(() => list.filter((i) => i.image), [list]);
+  // the lightbox steps through every piece with a photo
+  const photos = useMemo(() => items.filter((i) => i.image), [items]);
 
   return (
     <div className={s.wrap}>
       {actions && <div className={s.actions}>{actions}</div>}
-      <div className={s.filters} role="group" aria-label="Filter custom pieces">
-        {['All', ...categories].map((c) => (
-          <button
-            key={c}
-            type="button"
-            aria-pressed={cat === c}
-            className={`${s.chip} ${cat === c ? s.on : ''}`}
-            onClick={() => {
-              setCat(c);
-              setPages(1);
-            }}
-          >
-            {c}
-          </button>
-        ))}
-      </div>
       <ul className={s.grid} ref={grid}>
-        {list.slice(0, shown).map((i) => (
+        {items.slice(0, shown).map((i) => (
           <li key={i.slug} className={s.item}>
             {i.image ? (
               <button
@@ -68,7 +50,6 @@ export default function Gallery({ items, categories, actions }: { items: Item[];
               </span>
             )}
             <span className={s.title}>{i.title}</span>
-            <span className={s.cat}>{i.categories.join(', ')}</span>
           </li>
         ))}
       </ul>
@@ -78,7 +59,6 @@ export default function Gallery({ items, categories, actions }: { items: Item[];
             src: p.image!,
             alt: `Custom piece ${p.title}`,
             caption: p.title,
-            note: p.categories.join(', '),
           }))}
           index={zoom}
           onIndex={setZoom}
@@ -88,9 +68,9 @@ export default function Gallery({ items, categories, actions }: { items: Item[];
 
       <div className={s.more}>
         <p aria-live="polite">
-          Showing {Math.min(shown, list.length)} of {list.length} pieces
+          Showing {Math.min(shown, items.length)} of {items.length} pieces
         </p>
-        {shown < list.length && (
+        {shown < items.length && (
           <button type="button" className={s.load} onClick={() => setPages((p) => p + 1)}>
             Load More
           </button>

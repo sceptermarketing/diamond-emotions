@@ -3,19 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import s from './Hero.module.css';
 
-// The live site's home slider (Slider Revolution "Spring" set, uploads/2024/03/Diamonemotions-1…6).
-// The printed DIAMOND EMOTIONS wordmark has been removed from these copies; the banners are 2.4:1 and
-// the column is nearly square, so each one is cropped on its jewelry.
-// The first slide is the site's own hero photo, kept on its Figma crop (figma: true).
-type Slide = { src: string; alt: string; pos?: string; figma?: boolean };
+// Header photos sent by the client (Dec 2026). They are 2.4:1 and the column is nearly square on
+// desktop, so each one is cropped on its jewelry (pos). The earlier slides are still in public/images/hero.
+type Slide = { src: string; alt: string; pos: string };
 const SLIDES: Slide[] = [
-  { src: '/images/hero.jpg', alt: '', figma: true },
-  { src: '/images/hero/slide-1.webp', alt: 'Emerald and ruby teardrop pendants among cherry blossoms', pos: '90% 50%' },
-  { src: '/images/hero/slide-2.webp', alt: 'Sapphire-blue pendant and drop earrings with spring flowers', pos: '36% 50%' },
-  { src: '/images/hero/slide-3.webp', alt: 'Hexagon sapphire earrings and necklace with red roses', pos: '64% 50%' },
-  { src: '/images/hero/slide-4.webp', alt: 'Aquamarine pendant against a blue sky', pos: '74% 50%' },
-  { src: '/images/hero/slide-5.webp', alt: 'Pearl earrings and pendant on wood with spring flowers', pos: '72% 50%' },
-  { src: '/images/hero/slide-6.webp', alt: 'Garnet and amethyst halo pendants and earrings with daisies', pos: '22% 50%' },
+  { src: '/images/hero/header-1.webp', alt: 'Eight stacked diamond, gold and pink gemstone rings on marble', pos: '80% 50%' },
+  { src: '/images/hero/header-2.webp', alt: 'Emerald and diamond pendant in yellow gold', pos: '67% 50%' },
+  { src: '/images/hero/header-3.webp', alt: 'Yellow gold diamond cluster ring around a linen napkin', pos: '87% 50%' },
+  { src: '/images/hero/header-4.webp', alt: 'Elongated cushion diamond engagement ring on green velvet', pos: '88% 50%' },
 ];
 
 const DELAY = 5000;
@@ -66,8 +61,7 @@ export default function HeroSlider() {
           <img
             src={slide.src}
             alt={slide.alt}
-            className={slide.figma ? s.figmaCrop : undefined}
-            style={slide.pos ? { objectPosition: slide.pos } : undefined}
+            style={{ objectPosition: slide.pos }}
             draggable={false}
             loading={i === 0 ? 'eager' : 'lazy'}
             fetchPriority={i === 0 ? 'high' : undefined}

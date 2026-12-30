@@ -86,15 +86,6 @@
 .photo.current img {
   transform: scale(1.08);
 }
-/* the original hero photo: Figma's crop at 1440 (left -83.86%, width 186.81% of the 925px column),
-   anchored to the right edge so wider screens show more of the photo instead of stretching it */
-.photo img.figmaCrop {
-  left: auto;
-  right: -27.3px;
-  width: max(1728px, calc(100% + 27.3px));
-  max-width: none;
-  object-fit: fill;
-}
 .shade {
   position: absolute;
   inset: 0;
@@ -138,16 +129,6 @@
   background: var(--white);
 }
 
-/* Very wide screens: fill the column without stretching the photo */
-@media (min-width: 1921px) {
-  .photo img.figmaCrop {
-    right: 0;
-    width: 100%;
-    object-fit: cover;
-    object-position: 85% 50%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .photo img,
   .photo.current img {
@@ -170,13 +151,6 @@
   }
   .title {
     font-size: 40px;
-  }
-  .photo img.figmaCrop {
-    left: 0;
-    right: 0;
-    width: 100%;
-    object-fit: cover;
-    object-position: 94% 60%;
   }
   .shade {
     display: none;

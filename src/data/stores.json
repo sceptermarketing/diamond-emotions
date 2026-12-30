@@ -2285,7 +2285,7 @@
   "street": "3100 23rd St Suite 2",
   "city": "Columbus",
   "state": "NE",
-  "zip": "68602",
+  "zip": "68601",
   "country": "US",
   "lat": 41.438735,
   "lng": -97.364237,
@@ -4705,7 +4705,7 @@
   "lat": 38.688328,
   "lng": -87.505589,
   "phone": "812-882-0571",
-  "email": "",
+  "email": "TravisTheJeweler@gmail.com",
   "website": "http://www.piperdiamondco.com",
   "hours": ""
  },
@@ -6032,7 +6032,7 @@
  {
   "id": 929,
   "name": "Diamond Factory",
-  "street": "668 Briarwod Circle",
+  "street": "668 Briarwood Circle",
   "city": "Ann Arbor",
   "state": "MI",
   "zip": "48108",

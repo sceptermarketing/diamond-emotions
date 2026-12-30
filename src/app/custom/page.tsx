@@ -4,7 +4,7 @@ import PageShell from '@/components/content/PageShell';
 import Crumbs from '@/components/layout/Crumbs';
 import CustomProgram from '@/components/home/CustomProgram';
 import Gallery from '@/components/content/Gallery';
-import { GALLERY, GALLERY_CATEGORIES } from '@/lib/content';
+import { GALLERY } from '@/lib/content';
 import { LINKS } from '@/lib/links';
 import l from '@/components/content/Layout.module.css';
 import c from '@/components/collection/CollectionIntro.module.css';
@@ -32,7 +32,6 @@ export default function CustomPage() {
         </div>
         <Gallery
           items={GALLERY}
-          categories={GALLERY_CATEGORIES}
           actions={
             <>
               <Link href={LINKS.customOrder} className="btn btn-sm btn-dark">

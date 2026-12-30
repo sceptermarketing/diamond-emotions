@@ -104,10 +104,12 @@ export const formatDate = (iso: string) =>
 
 // ---------- custom work gallery ----------
 
-const CATEGORY_LABEL = (c: string) => titleCase(c);
-
 // style numbers of custom pieces to show first, in this order (the rest follow in the old site's order)
-const FEATURED_CUSTOM: string[] = [];
+const FEATURED_CUSTOM: string[] = [
+  'BGR23550', 'EGR22594', 'PGR22308', 'PGR23070',
+  'RGR23541', 'PGR24261', 'RGR19232', 'RGR22883',
+  'RGR23770', 'RGR23483', 'RGR22960', 'EGR24008',
+];
 const featuredRank = (title: string) => {
   const i = FEATURED_CUSTOM.indexOf(title.toUpperCase());
   return i === -1 ? FEATURED_CUSTOM.length : i;
@@ -118,10 +120,7 @@ export const GALLERY = (rawPortfolio as GalleryItem[])
     slug: g.slug,
     title: g.title,
     image: g.image && onDisk(g.image.src) ? g.image.src : null,
-    categories: g.categories.map(CATEGORY_LABEL),
   }))
   .map((g, i) => ({ g, i }))
   .sort((a, b) => featuredRank(a.g.title) - featuredRank(b.g.title) || a.i - b.i)
   .map(({ g }) => g);
-
-export const GALLERY_CATEGORIES = [...new Set(GALLERY.flatMap((g) => g.categories))].sort();

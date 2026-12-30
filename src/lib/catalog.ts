@@ -28,6 +28,17 @@ const PENDANT_NECKLACE_CATS = ['silver-pendants', 'necklaces', 'pendants-gerri-g
 const RESTYLE: Record<string, string> = { PO176: 'P0176' };
 // crystal pieces the old site filed under Sterling Silver and Gerri G: their categories, replaced outright
 const MOVED: Record<string, string[]> = { P6231: ['swarovski-crystal-collection', 'pendants'] };
+// pieces the old site left without a category: our suggestions from their photos, until the client says
+// otherwise (Dec 2026). SE0556 and SP0513 stay out: same pieces as SP0556-B and SP0513-G.
+const UNFILED: [string, string[]][] = [
+  ['EAR8204', ['sterling-silver', 'silver-earrings']],
+  ['P322', ['sterling-silver', 'necklaces']],
+  ['P310 P315', ['swarovski-crystal-collection', 'necklace']],
+  ['P306 P307 P601 P612 P614', ['fashion', 'necklaces-alloy']],
+  ['P604 P900 P901', ['fashion', 'fancy-pendants']],
+  ['EAR607', ['fashion', 'earring']],
+];
+for (const [styles, cats] of UNFILED) for (const s of styles.split(' ')) MOVED[s] = cats;
 
 function sortSilver(style: string, cats: string[]) {
   const type = SILVER_TYPE.get(style);
