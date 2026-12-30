@@ -222,7 +222,7 @@ export const NAV: NavItem[] = [
     },
   },
   {
-    label: 'For Retailer',
+    label: 'For Retailers',
     href: LINKS.forRetailers,
     columns: [
       {

@@ -640,3 +640,20 @@
     padding-right: 40px;
   }
 }
+
+/* 1367–1500, homepage only: closer menu items, so the full menu and button fit over the hero photo */
+@media (min-width: 1367px) and (max-width: 1500px) {
+  .overlay:not(.stuck) .nav {
+    padding-left: 24px;
+  }
+  .overlay:not(.stuck) .menu {
+    gap: 6px;
+  }
+  .overlay:not(.stuck) .chev {
+    width: 14px;
+  }
+  .overlay:not(.stuck) .chev img {
+    left: 20.4%;
+    width: 59.2%;
+  }
+}

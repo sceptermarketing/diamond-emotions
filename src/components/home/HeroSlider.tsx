@@ -5,10 +5,10 @@ import s from './Hero.module.css';
 
 // Header photos sent by the client (Dec 2026). They are 2.4:1 and the column is nearly square on
 // desktop, so each one is cropped on its jewelry (pos). The earlier slides are still in public/images/hero.
+// header-2 (green pendant) was taken out at the client's request; a higher resolution one is coming.
 type Slide = { src: string; alt: string; pos: string };
 const SLIDES: Slide[] = [
   { src: '/images/hero/header-1.webp', alt: 'Eight stacked diamond, gold and pink gemstone rings on marble', pos: '80% 50%' },
-  { src: '/images/hero/header-2.webp', alt: 'Emerald and diamond pendant in yellow gold', pos: '67% 50%' },
   { src: '/images/hero/header-3.webp', alt: 'Yellow gold diamond cluster ring around a linen napkin', pos: '87% 50%' },
   { src: '/images/hero/header-4.webp', alt: 'Elongated cushion diamond engagement ring on green velvet', pos: '88% 50%' },
 ];

@@ -13,27 +13,27 @@ export const metadata: Metadata = {
   alternates: { canonical: LINKS.customProcess },
 };
 
-// Copy and images from the old site's "Custom Design Process" page
+// Copy from the old site's "Custom Design Process" page; images sent by the client (Dec 2026, ring DER0407)
 const STEPS = [
   {
     id: 'drawing',
     title: 'Drawing',
-    image: '/content/2018/04/ER9396-Drawing.webp',
-    alt: 'Hand drawing of custom engagement ring ER9396',
+    image: '/images/process/step-1-drawing.webp',
+    alt: 'Pencil sketches and a measured drawing of a three-stone engagement ring',
     text: 'We are not asking for you to be a Picasso or Van Gogh, we just want you to have an imagination. If you can visualize the art in your mind, we can help bring it to life. Send us a drawing of your idea or let us draw it for you. Now, sit back and relax, and watch your imagination soar.',
   },
   {
     id: 'cad',
     title: 'CAD',
-    image: '/content/2018/04/ER9396-CAD.webp',
-    alt: 'Computer-aided design (CAD) sheet for ring ER9396',
+    image: '/images/process/step-2-cad.webp',
+    alt: 'Computer-aided design (CAD) sheet for three-stone engagement ring DER0407',
     text: 'Once you’ve approved the drawing, we will create a Computer-Aided Design (CAD) and show you the specs of your work of art. This will help enhance your realistic views on the piece soon coming to life. Isn’t technology great?',
   },
   {
     id: 'masterpiece',
     title: 'Masterpiece',
-    image: '/content/2018/04/ER9396-1024x1024.webp',
-    alt: 'Finished custom engagement ring ER9396',
+    image: '/images/process/step-3-masterpiece.webp',
+    alt: 'Finished three-stone engagement ring with a yellow cushion center stone and half-moon side stones',
     text: 'You’ve done it! You have created your first masterpiece. From an idea in your mind, to a drawing and CAD, the illusion has now become reality. Congratulations, you are now a jewelry designer.',
   },
 ];
