@@ -40,6 +40,16 @@ const UNFILED: [string, string[]][] = [
 ];
 for (const [styles, cats] of UNFILED) for (const s of styles.split(' ')) MOVED[s] = cats;
 
+// full-set photos sent by the client (Dec 2026): shown first, ahead of the product's own photos
+const MAIN_PHOTO: Record<string, { src: string; alt: string }> = {
+  'P3208-SET': { src: '/products/p3208-set__main.webp', alt: 'P3208-SET oval link pendant and hoop earring set' },
+  P9204: { src: '/products/p9204__main.webp', alt: 'P9204 pearl pendant and earring set' },
+  P9463: { src: '/products/p9463__main.webp', alt: 'P9463 inlay shell halo pendant and earring set' },
+  P9483: { src: '/products/p9483__main.webp', alt: 'P9483 round halo pendant and earring set' },
+  'P9903-BLUE': { src: '/products/p9903-blue__main.webp', alt: 'P9903-BLUE blue pavé disc necklace and earring set' },
+  'PX102-SET': { src: '/products/px102-set__main.webp', alt: 'PX102-SET green emerald cut pendant and earring set' },
+};
+
 function sortSilver(style: string, cats: string[]) {
   const type = SILVER_TYPE.get(style);
   if (!type) return cats;
@@ -55,6 +65,7 @@ const products = (rawProducts as RawProduct[]).map((p) => {
   return {
     ...p,
     style,
+    images: MAIN_PHOTO[style] ? [MAIN_PHOTO[style], ...p.images] : p.images,
     categories: MOVED[style] ?? sortSilver(style, [...new Set(p.categories.map((c) => RECLASSIFY[c] ?? c))]),
   };
 });
